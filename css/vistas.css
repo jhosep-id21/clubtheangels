@@ -1,0 +1,71 @@
+.demo #heading p {font-size:.94rem}
+#content {container-type:inline-size}
+.summary,.teams-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;margin-bottom:1.3rem}
+.summary .metric {padding:1rem 1.1rem}
+.summary .metric strong {font-size:1.42rem}
+.summary .metric small {display:flex;justify-content:space-between;flex-direction:row-reverse}
+.summary svg {margin:0;color:#54728d}
+.tools,.tools label,.item,.identity,.profile-line,.switches {display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.tools,.switches {margin:1.1rem 0;font-size:.9rem}
+.tools label {color:var(--muted);font-weight:500;font-size:inherit}
+.tools select {width:auto}
+.tools input {margin-left:auto;width:min(100%,19rem)}
+.tools :is(input,select),.sheet button,.item button {border-radius:.48rem;padding:.42rem .78rem}
+.sheet {background:white;border-radius:.8rem;border:1px solid var(--line);overflow:clip;color:#203349;font-size:.9rem}
+.sheet thead {background:#f7f9fb}
+.sheet th,.sheet td,.sheet footer {padding:.85rem 1rem;border-color:#e5e9ee}
+.sheet tbody th {color:inherit;font-weight:600}
+.sheet tbody tr:last-child th {border:0}
+.sheet tbody tr:hover {background:#fafbfd}
+.sheet footer {border-top:1px solid #e5e9ee}
+.sheet footer small {margin-right:auto;font-size:.85rem}
+.sheet button,.item button {font-weight:550;font-size:.84rem}
+.sheet button {white-space:nowrap}
+.identity {flex-wrap:nowrap;font-weight:650;gap:.6rem}
+.identity span {display:grid;place-items:center;flex:none;width:2rem;aspect-ratio:1;background:#e8eff6;color:var(--ink);font-size:.78rem;border-radius:50%;text-transform:uppercase}
+.profile-line .identity {font-size:1.4rem}
+.profile-line .identity span {width:4rem;font-size:1.35rem}
+.profile-line p {width:100%;margin:0;color:var(--muted)}
+.sheet .pill,.item .pill {font-size:.8rem;font-weight:550}
+.green {background:#dcf8ea;color:#116248}
+.amber {background:#fff2ca;color:#795209}
+.red {background:#ffe6e5;color:#992521}
+.item {justify-content:space-between}
+.item h2,.item h3 {margin:.25rem 0}
+.item.unread {background:#fffdf5;border-left:4px solid var(--gold)}
+.switches {border-bottom:1px solid #cdd6dc;gap:.4rem}
+.demo .switches button {background:transparent;border:0;border-radius:0;border-bottom:3px solid transparent;color:var(--muted);padding:.65rem}
+.demo .switches button[aria-pressed=true] {border-color:var(--ink);color:var(--ink)}
+.editor {overflow-wrap:anywhere}
+.editor .fields {grid-template-columns:minmax(0,1fr)}
+.preview-file {width:min(95vw,55rem)}
+.preview-file iframe {width:100%;height:55dvh;border:0}
+.reason {display:grid;gap:.4rem;max-width:14rem}
+.teams-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))}
+.teams-grid .panel {margin:0}
+.team-names {padding:1rem 0;margin-bottom:.5rem;border-top:1px solid #e5e9ee;color:var(--muted)}
+#music progress {width:100%;height:.55rem;accent-color:#168566}
+#music label {display:grid;grid-template-columns:auto 1fr;font-weight:400;margin-top:.65rem}
+#music label:has(:checked) {color:var(--muted);text-decoration:line-through}
+@container (width < 54rem) {
+  .summary {grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr))}
+  .sheet table,.sheet tbody,.sheet tr,.sheet th {display:block}
+  .sheet thead {display:none}
+  .sheet tbody th {background:#f3f7fb;border:0}
+  .sheet td {display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.55rem 1rem;border:0}
+  .sheet td::before {content:attr(data-label);color:var(--muted);font-size:.84rem}
+  .sheet tr {padding-bottom:.45rem}
+  .sheet td div {max-width:66%}
+}
+@container (width < 36rem) {
+  .summary {grid-template-columns:1fr 1fr;gap:.55rem}
+  .summary .metric {padding:.7rem}
+  .summary .metric strong {font-size:1.12rem}
+  .summary .metric:last-child:nth-child(odd) {grid-column:1/-1}
+  .summary svg {display:none}
+  .tools input,.tools label {width:100%}
+  .tools select {flex:1}
+  .sheet button {white-space:normal;min-height:2.5rem}
+  .switches {gap:.1rem}
+  .demo .switches button {padding:.6rem .35rem}
+}

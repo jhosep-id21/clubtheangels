@@ -1,0 +1,38 @@
+.demo dialog.roll { width:min(56rem,calc(100vw - 1rem)); padding:0; border:0; box-shadow:0 20px 70px #081f3c40 }
+.roll::backdrop { background:#0b1e35a6 }
+.roll form { display:grid; grid-template-rows:auto minmax(0,1fr) auto; max-height:calc(100dvh - 2rem) }
+.roll header,.roll footer,.roll-heading,.roll-row,.roll-reason > span {
+  display:flex; align-items:center; justify-content:space-between; gap:.6rem;
+}
+.roll header,.roll footer,.roll-body { padding:1rem 1.4rem }
+.roll header { border-bottom:1px solid #dce4ed }
+.roll h2 { font-size:1.35rem; font-weight:750 }
+#roll-meeting { color:var(--muted); font-size:.92rem; overflow-wrap:anywhere }
+.roll header button { border-radius:50%; font-size:1.5rem; padding:0; min-width:40px; height:40px }
+.roll-body { overflow:auto; overscroll-behavior:contain }
+.roll-key { display:flex; flex-wrap:wrap; gap:.35rem 1rem; font-size:.86rem; margin-bottom:.8rem }
+.roll-list { border:1px solid #dae3ed; border-radius:.75rem; overflow:hidden }
+.roll-heading { background:#f5f8fb; font-size:.9rem; font-weight:600; padding:.75rem 1rem }
+.roll-row { flex-wrap:wrap; border-top:1px solid #e5ebf0; padding:.85rem 1rem }
+.roll fieldset { display:flex; gap:.55rem; min-width:0 }
+.roll fieldset label { position:relative; cursor:pointer; display:block }
+.roll fieldset input { position:absolute; inset:0; opacity:0; height:100%; cursor:pointer }
+.roll fieldset span { display:grid; place-items:center; width:3.4rem; height:2.65rem; border-radius:.55rem; border:1px solid #bdcad8; color:var(--tone) }
+.roll fieldset input:hover + span { border-color:var(--tone) }
+.roll fieldset input:checked + span { background:var(--tone); border-color:var(--tone); color:white; font-weight:750 }
+.roll fieldset input:focus-visible + span { outline:3px solid var(--gold); outline-offset:2px }
+.roll-reason { flex-basis:100%; font-size:.85rem; padding:.7rem; background:#eff6ff; border:1px dashed #9dc4f1; border-radius:.6rem }
+.roll-reason input { font-size:1rem }
+.roll .roll-all { margin-bottom:.85rem; background:#e5f6ef; border-color:#83c8ac; color:#075a40; font-weight:600 }
+.roll footer { border-top:1px solid #dce4ed; justify-content:end; flex-wrap:wrap }
+.roll footer small { margin-right:auto }
+@media(max-width:600px) {
+  .roll header,.roll footer,.roll-body,.roll-row { padding:.75rem }
+  .roll-heading { display:none }
+  .roll fieldset { width:100%; display:grid; grid-template-columns:repeat(4,1fr) }
+  .roll fieldset span { width:100%; height:44px }
+  .roll footer small { width:100% }
+  .roll footer button { padding:.55rem .65rem; font-size:.9rem }
+}
+
+.roll .roll-all:disabled { cursor:default }

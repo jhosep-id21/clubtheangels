@@ -1,0 +1,78 @@
+.account {
+  display:flex; align-items:center; gap:.8rem; position:relative;
+  color:white; line-height:1.35; padding:.35rem;
+}
+.account::after {content:""; width:.45rem; height:.45rem; border:solid #d9e6f4; border-width:0 1px 1px 0; transform:rotate(45deg)}
+.account:focus-within {outline:2px solid var(--gold); border-radius:.5rem}
+.account small {display:block; color:#c5d5e7; margin-top:.15rem}
+.demo .account select {position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer}
+#role, #role option {color:var(--ink); background-color:white; color-scheme:light}
+#avatar {
+  position:relative; width:2.55rem; height:2.55rem; border-radius:50%; background:#f7e5b1;
+  display:grid; place-items:center; color:var(--ink); font-weight:750; border:2px solid #fff9;
+}
+#avatar::after {content:""; position:absolute; bottom:-1px; right:-2px; background:#2cba77; width:.8rem; height:.8rem; border-radius:100%; border:2px solid var(--ink)}
+.management-sidebar {display:flex;flex-direction:column}
+#sidebar-place {margin-top:auto;text-align:center; color:#c1cee0; padding-top:1.1rem; border-top:1px solid #ffffff26;font-size:.8rem}
+#menu {padding-bottom:1rem}
+#content {container-type:inline-size}
+.member-home {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2rem;
+  font-size:.94rem; line-height:1.45; color:#172e46;
+}
+.member-home .panel {margin:0; border-radius:.75rem; padding:1.3rem; box-shadow:0 2px 4px #402e0b09}
+.member-home .welcome {
+  grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:1.5rem;
+  margin:0; padding:1.8rem; border-radius:.85rem; background:
+    repeating-radial-gradient(circle at 100% 120%,transparent 0 2.8rem,#bedbff13 2.85rem 2.9rem,transparent 2.95rem 4rem) right / 14rem 100% no-repeat,
+    linear-gradient(112deg,#14395d,#0e233c);
+}
+.member-home .welcome h1 {font-size:clamp(1.6rem,3.2cqi,2rem); margin-bottom:.5rem}
+.campaign label {font-size:.9rem;gap:.55rem}
+.campaign small {display:block;color:#c0d2e4; margin-top:.6rem}
+.campaign progress {appearance:none;width:100%;height:.58rem;background:#344c68;border:0;border-radius:1rem;overflow:hidden}
+.campaign progress::-webkit-progress-bar {background:#344c68}
+.campaign progress::-webkit-progress-value {background:var(--gold);border-radius:1rem}
+.campaign progress::-moz-progress-bar {background:var(--gold);border-radius:1rem}
+.member-home h2 {font-size:1.16rem;line-height:1.25}
+.member-home h3 {font-size:1.07rem}
+.member-home p {color:#4b5968;font-size:.91rem}
+.summary-card {display:flex;flex-direction:column;align-items:start}
+.summary-card h2 {display:flex;gap:.5rem;align-items:center;font-size:.93rem;font-weight:500;color:#485667}
+.summary-card strong {color:#123556;font-size:clamp(1.25rem,2.7cqi,1.95rem);line-height:1.2}
+.summary-card p {margin:.55rem 0}
+.positive {display:inline-block;padding:.22em .65em;border-radius:2em;background:#ddf8ea;color:#146144;font-weight:600;font-size:.9rem}
+.summary-card strong span {font-size:1.15rem}
+.demo .text-action {color:#123556; font-size:.92rem; font-weight:650; padding:.25rem 0; background:none; border:none; margin-top:auto}
+.demo .text-action:hover {box-shadow:none;color:#165dcc;text-decoration:underline}
+.member-work {grid-column:span 2; min-width:0; display:grid; gap:1.2rem; align-content:start}
+.meeting-top {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:1rem}
+.meeting-top h2 {margin:0}
+.meeting-top .pill {background:#f5e5aa;color:#58440c;font-weight:650}
+.member-work ul {padding-left:1.2rem; margin:.25rem 0 1.1rem}
+.member-work .row-actions :is(button,a) {display:inline-flex;align-items:center;gap:.55rem;padding:.65rem .9rem;color:var(--ink);text-decoration:none;border-radius:.55rem}
+.member-work .check {font-weight:450;cursor:pointer;padding:.45rem 0}
+.member-work .check input {flex:none}
+.member-work input:checked + span {color:var(--muted);text-decoration:line-through}
+#task-status {display:block;margin-top:.5rem}
+.club-news {align-self:start}
+.club-news h3 {margin:1.5rem 0 .5rem}
+.bulletin {padding:.85rem 0;border-bottom:1px solid #e4e8ed}
+.bulletin small {display:block;margin-bottom:.25rem}
+.movement {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem;padding:.65rem 0;border-bottom:1px solid #e4e8ed}
+@container (max-width:50rem) {
+  .member-home {grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+  .member-home .welcome {grid-template-columns:1fr;gap:1rem}
+  .member-home :is(.member-work,.club-news,.summary-card:nth-child(4)) {grid-column:1/-1}
+}
+@container (max-width:31rem) {
+  .member-home {grid-template-columns:minmax(0,1fr)}
+  .member-home :is(.panel,.welcome) {padding:1rem}
+}
+@media(max-width:720px) {
+  #sidebar-place {display:none}
+  #menu {padding-bottom:0}
+  .demo .masthead .row-actions {justify-content:space-between}
+  .account {gap:.5rem;padding:0}
+  .account small {font-size:.74rem}
+}
