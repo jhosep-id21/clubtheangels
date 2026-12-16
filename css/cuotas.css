@@ -1,0 +1,37 @@
+.fee-summary {display:grid;grid-template-columns:2.4fr 1fr;gap:1rem;margin-bottom:1.5rem}
+.fee-summary .panel {margin:0;align-content:center}
+.fee-card {display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-left:4px solid var(--gold)}
+.fee-card strong,.fee-info strong,.sample-slip strong {display:block;font-size:1.8rem;letter-spacing:-.035em}
+.fee-card p,.fee-person,.fee-review p {font-size:.92rem;color:var(--muted);margin:.4rem 0 0}
+.fee-person {margin:-.85rem 0 1.2rem}
+.fee-dialog {width:min(46rem,calc(100vw - 1rem));padding:1.5rem}
+.fee-body {display:grid;grid-template-columns:2fr 3fr;gap:1.5rem}
+.fee-info,.sample-slip {display:grid;align-content:center;justify-items:center;text-align:center;gap:.25rem;padding:1rem;border-radius:.8rem;background:#f1f6fb;overflow-wrap:anywhere;font-size:.91rem}
+.fee-info img {margin:.25rem 0 .6rem;border-radius:.5rem}
+.fee-info small:last-child {color:#754e05;background:#fff3ce;padding:.3rem .55rem;border-radius:.4rem;margin-top:.5rem}
+.fee-dialog .fields {grid-template-columns:minmax(0,1fr);align-content:start;gap:.9rem}
+.fee-dialog .fields,.fee-info {min-width:0}
+.fee-dialog input[type=file] {font-size:.81rem;padding:.55rem}
+.fee-dialog input::file-selector-button {border:0;padding:.45rem .6rem;background:#e6eff7;color:var(--ink);border-radius:.35rem;cursor:pointer}
+.fee-dialog label small {font-weight:400}
+.fee-dialog .check {font-size:.9rem}
+.fee-dialog footer,.fee-review footer {border-top:1px solid var(--line);padding-top:1rem;margin-top:1.2rem}
+.fee-review :is(iframe,img,.sample-slip) {margin-block:1rem;width:100%;max-height:42dvh;object-fit:contain;border:0}
+.fee-review iframe {height:42dvh}
+.fee-review .reject,.pill.red {color:#a12728;border-color:#e7baba}
+.demo .fee-review .heading {margin-bottom:.5rem}
+@container (width < 42rem) {
+  .fee-summary {grid-template-columns:1fr}
+  .fee-summary .metric {display:flex;align-items:center;justify-content:space-between}
+  .fee-summary .metric strong {font-size:1.15rem;margin:0}
+}
+@media(max-width:680px) {
+  .fee-dialog {padding:1rem}
+  .fee-body {grid-template-columns:minmax(0,1fr);gap:1rem}
+  .fee-info {grid-template-columns:38% 1fr;align-items:center;padding:.65rem}
+  .fee-info img {grid-column:1;grid-row:1/5;width:100%;height:auto;margin:0}
+  .fee-info small:last-child {grid-column:1/-1}
+  .fee-info strong {font-size:1.45rem}
+  .fee-dialog footer {gap:.4rem}
+  .fee-dialog footer button {font-size:.9rem;padding:.6rem}
+}

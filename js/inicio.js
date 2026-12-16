@@ -14,6 +14,7 @@ function memberHome() {
   const next = upcoming[0]
   const assigned = teams.filter(t => t.ids.includes(id))
   const team = assigned[0]
+  const amount=soles(feeAmount(id))
   const paid = dues[id] === 'Pagada'
   const {event, raised, target} = campaign
   const days = Math.round((Date.parse(event.date)-Date.parse(today))/86400000)
@@ -22,7 +23,7 @@ function memberHome() {
   const done = completedTasks.get(id)
   const alerts = posts.filter(a=>a.category==="Todos"||a.category===category).map(a=>["Comunicado",a.title])
   alerts.push(...upcoming.slice(0,2).map(m => [dateText(m.date),m.title+' · '+m.time+' h']))
-  if (dues[id] === 'Pendiente') alerts.unshift(['Cuota anual','Tienes un aporte de S/ 20 pendiente.'])
+  if (dues[id] === 'Pendiente') alerts.unshift(['Cuota anual','Tienes un aporte de '+amount+' pendiente.'])
   if (team) alerts.push([team.event,'Comisión asignada · '+team.name])
   alerts.push(['Comunicado','Revisa tus documentos antes de la próxima reunión.'])
 
@@ -47,7 +48,7 @@ function memberHome() {
     <article class="panel summary-card">
       <h2>${icon('money')} Cuota anual ${year}</h2>
       <strong><span class="${paid?'positive':'pill'}">${paid?'✓ ':''}${dues[id]}</span></strong>
-      <p>${dues[id]==='Exonerada'?'Sin pago requerido':'S/ 20.00 · '+(paid?'Al día':'Por completar')}</p>
+      <p>${dues[id]==='Exonerada'?'Sin pago requerido':amount+' · '+(paid?'Al día':dues[id]==='En revisión'?'En Tesorería':'Por completar')}</p>
       ${paid?'<button class="text-action" id="receipt">Ver recibo</button>':'<button class="text-action" data-go="money">Ver mis aportes →</button>'}
     </article>
     <article class="panel summary-card">
@@ -83,13 +84,13 @@ function memberHome() {
       <button class="text-action" data-go="alerts">Todos los avisos →</button>
       <h3>Últimos movimientos</h3>
       ${ledger.filter(m=>m.id===id).slice(0,2).map(m=>`<div class="movement"><span>${esc(m.note)}</span><b>${soles(m.amount)}</b><small>${m.pending?"Por verificar":"Confirmado"}</small></div>`).join("")}
-      ${paid?`<div class="movement"><span>Cuota anual</span><b>S/ 20.00</b><small>DEMO-00${id}</small></div>`:'<p>Sin pago de cuota.</p>'}
+      ${paid?`<div class="movement"><span>Cuota anual</span><b>${amount}</b><small>DEMO-00${id}</small></div>`:'<p>Sin pago de cuota.</p>'}
     </aside>
   </div>`
 
   if (next) $('#next-meeting').onclick = () => invitation(next)
   if (paid) $('#receipt').onclick = () => modal('receipt', dialogHead('Recibo de demostración',true)+`
-    <p>${esc(name)} · Cuota anual ${year}</p><p>DEMO-00${id} · S/ 20.00 · Pagada</p>
+    <p>${esc(name)} · Cuota anual ${year}</p><p>DEMO-00${id} · ${amount} · Pagada</p>
     <small>Ejemplo sin validez como comprobante de pago.</small>`)
   function updateTasks() {
     $('#task-status').textContent = tasks.length ? done.size+' de '+tasks.length+' completadas' : ''

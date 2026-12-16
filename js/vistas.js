@@ -20,7 +20,7 @@ function metrics(items) {
 }
 function badge(text) {
   const color = /Pendiente|verificar|Tardanza|Vacante/.test(text)?'amber':
-    /Falta|Suspendida/.test(text)?'red':/Activa|Registrado|Pagada|Confirmad|Presente|Realizado|Vigente/.test(text)?'green':''
+    /Rechazada|Falta|Suspendida/.test(text)?'red':/Activa|Registrado|Pagada|Confirmad|Presente|Realizado|Vigente/.test(text)?'green':''
   return `<span class="pill ${color}">${esc(text)}</span>`
 }
 function identity(p) {

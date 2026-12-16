@@ -73,10 +73,10 @@ function documentPage() {
 const ledger=[{type:'Donación',amount:campaign.raised,note:'Campaña solidaria'},{type:'Egreso',amount:60,note:'Insumos'}]
 const soles=n=>'S/ '+n.toFixed(2)
 function finance() {
-  const paid=dues.filter(d=>d==='Pagada').length*20
+  const paid=dues.reduce((sum,d,id)=>sum+(d==='Pagada'?feeAmount(id):0),0)
   const expenses=ledger.filter(m=>m.type==='Egreso').reduce((sum,m)=>sum+m.amount,0)
   const extras=ledger.filter(m=>m.id===person?.id&&m.type==='Aporte')
-  const receipt=p=>button('Ver recibo',()=>modal('editor',dialogHead('Recibo de demostración',true)+`<p>${identity(p)}</p>Cuota ${year} · S/ 20.00 · DEMO-00${p.id}<p>Sin validez como comprobante.</p>`))
+
   function movement() {
     editDialog(person?'Informar aporte':'Registrar movimiento',(person?'':selectField('Tipo','type',['Donación','Egreso']))+
       field('Concepto','note')+field('Monto en soles','amount','','number','min="0.01" step="0.01" max="999999"')+
@@ -88,14 +88,14 @@ function finance() {
   }
   if(person) {
     const state=dues[person.id]
-    const total=extras.reduce((sum,m)=>sum+(m.pending?0:m.amount),state==='Pagada'?20:0)
-    heading('Cuota anual y aportes a la campaña',button('+ Informar aporte',movement,'gold'))
-    return directory(['Concepto','Monto','Estado','Recibo'],[
-      ['Cuota anual '+year,state==='Exonerada'?'—':'S/ 20.00',badge(state),state==='Pagada'?receipt(person):'—'],
+    const total=extras.reduce((sum,m)=>sum+(m.pending?0:m.amount),state==='Pagada'?feeAmount(person.id):0)
+    heading('Cuota anual y aportes a la campaña',button('+ Informar aporte',movement))
+    return directory(['Concepto','Monto','Estado','Acción'],[
+      ['Cuota anual '+year,state==='Exonerada'?'—':soles(feeAmount(person.id)),badge(state),feeAction(person)],
       ...extras.map(m=>[esc(m.note),soles(m.amount),badge(m.pending?'Por verificar':'Confirmado'),'—'])
-    ],{hint:'Buscar concepto',intro:metrics([['Total confirmado',soles(total),'money'],['Cuota anual',state,'check']])})
+    ],{hint:'Buscar concepto',intro:feeSummary(person,total)})
   }
-  heading('Cuota anual y caja de la campaña',button('+ Registrar movimiento',movement,'gold'))
+  heading('Cuota anual y caja de la campaña','<div class="row-actions">'+button('Configurar cuota',configureFee)+button('+ Registrar movimiento',movement,'gold')+'</div>')
   const intro=metrics([['Saldo',soles(paid+campaign.raised-expenses),'money'],['Cuotas',soles(paid),'check'],['Campaña',soles(campaign.raised),'star'],['Egresos',soles(expenses),'chart']])
   tabs(['Cuotas','Movimientos de campaña'],i=>{
     if(i) return ledger.map(m=>`<article class="panel item"><div>${m.type} · ${esc(m.note)}
@@ -109,11 +109,10 @@ function finance() {
   })
   content.insertAdjacentHTML('afterbegin',intro)
   function quotas() {
-    directory(['Integrante','Categoría','Cuota anual','Estado','Acción'],people.map(p=>{
+    directory(['Integrante','Categoría','Cuota anual','Estado','Acción'],people.slice().sort((a,b)=>Number(dues[b.id]==='En revisión')-Number(dues[a.id]==='En revisión')).map(p=>{
       const status=dues[p.id]
-      return [identity(p),p.category,status==='Exonerada'?'—':'S/ 20.00',badge(status),
-        status==='Pagada'?receipt(p):status==='Pendiente'?button('Registrar pago',()=>editDialog('Registrar pago',identity(p)+'<p>Cuota anual · S/ 20.00</p>',()=>{dues[p.id]='Pagada'},'Confirmar pago')):'—']
-    }),{filters:['Pendiente','Pagada','Exonerada'],target:$('#quota-table')})
+      return [identity(p),p.category,status==='Exonerada'?'—':soles(feeAmount(p.id)),badge(status),feeAction(p)]
+    }),{filters:['Pendiente','En revisión','Rechazada','Pagada','Exonerada'],target:$('#quota-table')})
   }
   $('.switches button').addEventListener('click',quotas)
   quotas()
@@ -128,7 +127,7 @@ function messagesPage() {
     ...teams.filter(t=>!person||t.ids.includes(person.id)).map(t=>({title:t.name+' · '+t.event,category:'Comisión',to:'teams'})),
     {title:'Revisa tus documentos antes de la reunión.',category:'Recordatorio',to:'docs'}
   ]
-  if(person&&dues[person.id]==='Pendiente') items.unshift({title:'Cuota anual pendiente',category:'Tesorería',to:'money'})
+  if(person&&dues[person.id]!=='Exonerada') items.unshift({title:'Cuota anual · '+dues[person.id],category:'Tesorería',to:'money'})
   if(!readBy.has(person?.id)) readBy.set(person?.id,new Set())
   const read=readBy.get(person?.id)
   const key=a=>a.id??a.category+a.title

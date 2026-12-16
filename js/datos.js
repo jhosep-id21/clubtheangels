@@ -36,7 +36,7 @@ function percent(records) {
   const marked = records.filter(r => r?.status)
   return marked.length ? Math.round(100 * marked.filter(attended).length / marked.length) + '%' : '—'
 }
-const dues = people.map(p => p.category === 'Kids' ? 'Exonerada' : [1,4,7].includes(p.id) ? 'Pendiente' : 'Pagada')
+const dues = people.map(p => p.category === 'Kids' ? 'Exonerada' : [0,1,4,7].includes(p.id) ? 'Pendiente' : 'Pagada')
 const documents = ['Compromiso', 'Uso de imagen', 'Tratamiento de datos']
 const pendingDoc = (id, index) => (id + index) % 7 === 0
 

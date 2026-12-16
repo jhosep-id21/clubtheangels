@@ -9,7 +9,7 @@ function dashboard() {
   const agenda = [...upcoming,...scheduled].sort((a,b) => a.date.localeCompare(b.date))
   const stats = [
     ['Integrantes activos',people.length,'people'], ['Asistencia promedio',percent(records),'check'],
-    ['Cuotas pendientes',dues.filter(d => d === 'Pendiente').length,'money'], ['Próximos eventos',scheduled.length,'date']
+    ['Cuotas pendientes',dues.filter(d => ['Pendiente','Rechazada'].includes(d)).length,'money'], ['Próximos eventos',scheduled.length,'date']
   ]
   const cards = `<div class="metrics">${stats.map(([label,value,symbol]) =>
     `<article class="panel metric"><small>${icon(symbol)}${label}</small><strong>${esc(value)}</strong></article>`).join('')}</div>`
@@ -21,6 +21,7 @@ function dashboard() {
     <section class="panel"><h2>Próximas actividades</h2>${agenda.slice(0,4).map(a =>
       `<div class="agenda"><strong>${esc(a.title)}</strong><small>${dateText(a.date)} ${a.time || ''}</small></div>`).join('')}</section></div>
     <section class="panel"><h2>Pendientes de gestión</h2>
+    <button class="task" data-go="money">Comprobantes por revisar <strong>${dues.filter(d=>d==="En revisión").length}</strong></button>
     <button class="task" data-go="docs">Documentos por verificar <strong>${files.filter(f=>!f.ok).length}</strong></button>
     <button class="task" data-go="review">Justificaciones por revisar <strong>${records.filter(r => r.reason && r.status !== 'Justificada').length}</strong></button></section>`
 }
