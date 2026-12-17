@@ -1,0 +1,111 @@
+.design-bar {
+  background:#fff;
+  color:#404040;
+  border-bottom:1px solid #ccc;
+  padding:.4rem 4%;
+  font:500 .84rem/1.25 system-ui,sans-serif;
+}
+.design-bar > div {display:flex;align-items:center;justify-content:center}
+.design-bar span {margin-right:.8rem}
+.design-bar button[data-mode] {
+  background:#fff;
+  color:#333;
+  border:1px solid #999;
+  border-radius:.4rem 0 0 .4rem;
+  padding:.5rem .85rem;
+  font:inherit;
+  cursor:pointer;
+}
+.design-bar button[data-mode]:last-child {border-radius:0 .4rem .4rem 0;margin-left:-1px}
+.design-bar button[data-mode][aria-pressed=true] {background:#303030;color:white;border-color:#303030}
+.design-bar button:focus-visible {position:relative;outline:2px solid #333;outline-offset:2px;z-index:1}
+@media(max-width:480px){
+  .design-bar {padding:.25rem}
+  .design-bar button[data-mode] {min-height:42px;padding-inline:.6rem}
+}
+
+/* Las reglas se limitan al boceto. Los diálogos nativos se pintan en su propia capa. */
+html[data-design="wireframe"] {
+  --ink:#252525;
+  --navy:#222;
+  --muted:#505050;
+  --line:#bcbcbc;
+  --gold:#ddd;
+  background:white;
+  color:#222;
+  scroll-behavior:auto;
+  accent-color:#333;
+}
+[data-design="wireframe"] body > :is(header,main,footer,.management-layout,dialog,#notice) {
+  filter:grayscale(1);
+}
+[data-design="wireframe"] dialog::backdrop {background:#0006}
+[data-design="wireframe"] *,[data-design="wireframe"] *::before,[data-design="wireframe"] *::after {
+  animation:none !important;
+  transition:none !important;
+  box-shadow:none !important;
+  text-shadow:none !important;
+  font-family:system-ui,sans-serif;
+  letter-spacing:normal;
+}
+[data-design="wireframe"] body :is(header,footer,section,.panel,.sheet,article,button,.button,dialog,input,select,textarea,.pill,.positive,.invitation-response,.roll-list,.roll-reason,.fee-info,.sample-slip,.identity span):not([data-mode]) {
+  border-radius:3px;
+}
+[data-design="wireframe"] body > header,
+[data-design="wireframe"] body > footer,
+[data-design="wireframe"] .management-sidebar,
+[data-design="wireframe"] .hero,
+[data-design="wireframe"] .member-home .welcome {
+  background:#f5f5f5;
+  color:#202020;
+  border:1px solid #aaa;
+}
+[data-design="wireframe"] body > header {background:white;border-width:0 0 1px}
+[data-design="wireframe"] .management-sidebar {border-width:0 1px 1px 0}
+[data-design="wireframe"] body :is(.brand,.account,.account small,.brand small,.management-sidebar button,.management-sidebar nav small,.hero b,.hero p,.campaign small,footer h3,nav a) {
+  color:#292929;
+}
+[data-design="wireframe"] .account::after {border-color:#333}
+[data-design="wireframe"] .account:focus-within {outline-color:#333}
+[data-design="wireframe"] :is(#sidebar-place,#reset) {color:#292929;border-color:#999}
+[data-design="wireframe"] .management-sidebar button:hover {background:#e6e6e6}
+[data-design="wireframe"] body :is(.primary,.gold,.button,.management-sidebar button[aria-current],button[aria-pressed=true]:not([data-mode]),.roll fieldset input:checked + span) {
+  color:white;
+  background:#333;
+  border-color:#333;
+}
+[data-design="wireframe"] body :is(.switches button[aria-pressed=true],nav a[aria-current],nav a:hover) {
+  background:transparent;
+  color:#111;
+  border-bottom-color:#222;
+  font-weight:700;
+}
+[data-design="wireframe"] body :is(.panel,article,.sheet,.feature,.gallery button,.fee-info,.sample-slip,.invitation-response) {
+  border:1px solid #bbb;
+  background:white;
+}
+[data-design="wireframe"] body :is(.pill,.positive,.roll-all,.account-icon,#avatar,.identity span) {
+  background:#eee;
+  border:1px solid #aaa;
+  color:#222;
+}
+[data-design="wireframe"] .item.unread {border-left:4px solid #333}
+[data-design="wireframe"] .bars {background:none;border-bottom:1px solid #bbb}
+[data-design="wireframe"] .bars > div > div {background:#686868;border-radius:0}
+[data-design="wireframe"] .campaign progress::-webkit-progress-bar {background:#ddd}
+[data-design="wireframe"] .campaign progress::-webkit-progress-value {background:#444}
+[data-design="wireframe"] .campaign progress::-moz-progress-bar {background:#444}
+[data-design="wireframe"] .campaign progress {background:#ddd}
+[data-design="wireframe"] body :is(.brand img,.brand-logo,.hero img,.feature img,.gallery img,#inicio dialog img) {
+  content:url("../media/marcador.svg");
+  mask-image:none;
+  border-radius:0;
+  outline:1px solid #bbb;
+  outline-offset:-1px;
+  object-fit:fill;
+}
+[data-design="wireframe"] #inicio dialog img {aspect-ratio:5/4;background:white}
+[data-design="wireframe"] .hero div {padding-right:1.2rem}
+@media(max-width:700px){
+  [data-design="wireframe"] .hero img {margin-top:1.5rem}
+}
