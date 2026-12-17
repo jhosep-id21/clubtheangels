@@ -4,64 +4,74 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Club Los Ángeles - Demostración</title>
+  <title>Club Los Ángeles de Contumazá</title>
   <link rel="icon" href="media/logo.jpg">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/demo.css">
-  <link rel="stylesheet" href="css/asistencia.css">
-  <link rel="stylesheet" href="css/inicio.css">
-  <script defer src="js/datos.js"></script>
-  <script defer src="js/panel.js"></script>
-  <script defer src="js/inicio.js"></script>
-  <script defer src="js/reuniones.js"></script>
-  <script defer src="js/asistencia.js"></script>
-  <script defer src="js/comisiones.js"></script>
-  <link rel="stylesheet" href="css/vistas.css">
-  <script defer src="js/vistas.js"></script>
-  <link rel="stylesheet" href="css/cuotas.css">
-  <script defer src="js/cuotas.js"></script>
-  <script defer src="js/gestion.js"></script>
-  <script defer src="js/app.js"></script>
+  <link rel="stylesheet" href="css/portada.css">
+  <script defer src="js/portada.js"></script>
 </head>
-<body class="demo">
-  <header class="masthead">
-    <div class="brand"><img class="brand-logo" src="media/logo.jpg" alt="">
-      <div><strong>Club Los Ángeles</strong><small>Contumazá, Cajamarca</small></div>
-    </div>
-    <div class="row-actions">
-      <div class="account">
-        <div id="avatar" aria-hidden="true"></div>
-        <div class="account-info"><strong id="account-name"></strong><small id="account-role"></small></div>
-        <svg class="account-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
-          <circle cx="12" cy="7" r="4"/>
-          <path d="M4 21v-2a8 6 0 0 1 16 0v2z"/>
-        </svg>
-        <select id="role" aria-label="Cambiar perfil de demostración" title="Cambiar perfil de demostración">
-          <option>Administrador</option><option>Integrante</option><option>Apoderado</option>
-        </select>
-      </div>
-      <button id="reset" aria-label="Reiniciar" title="Reiniciar">
-        <span>Reiniciar</span>
-        <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 4v6h6M3.3 10A9 9 0 1 1 4 16"/>
-        </svg>
-      </button>
+<body id="inicio">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#inicio"><img src="media/logo.jpg" width="52" height="52" alt=""><span>Club Los Ángeles<small>Contumazá, Cajamarca</small></span></a>
+      <nav aria-label="Página principal">
+        <a href="#inicio" aria-current="location">Inicio</a><a href="#nosotros">Nosotros</a><a href="#actividades">Actividades</a><a href="#galeria">Galería</a>
+      </nav>
+      <a href="demo.html" class="button access" aria-label="Entrar a la demo">
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2z"/></svg>
+        <span>Entrar a la demo</span>
+      </a>
     </div>
   </header>
-  <div class="management-layout">
-    <aside class="management-sidebar">
-      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">☰ Menú</button>
-      <nav id="menu" aria-label="Secciones"></nav>
-      <div id="sidebar-place"></div>
-    </aside>
-    <main>
-      <label id="family" hidden>Representado
-        <select id="child"><option value="1">Mateo Río</option><option value="2">Alba Río</option></select>
-      </label>
-      <div id="heading"></div>
-      <div id="content"></div>
-    </main>
-  </div>
-  <div id="notice" role="status"></div>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <b>Voluntariado en Cajamarca</b>
+        <h1>Club Los Ángeles<br>de Contumazá</h1>
+        <p>Organizamos actividades solidarias para compartir alegría y acompañar a los niños y las familias de nuestra provincia.</p>
+        <a class="button" href="#nosotros">Conoce al club <span aria-hidden="true">↓</span></a>
+      </div>
+      <img src="media/pueblo.svg" alt="Ilustración de la iglesia y las casas de Contumazá entre montañas al anochecer">
+    </section>
+    <section id="nosotros">
+      <b>Nuestra historia</b>
+      <h2>Quiénes somos</h2>
+      <div class="story">
+        <time datetime="2001-10-14">14 de octubre <strong>2001</strong></time>
+        <p>El profesor Víctor Arturo Florían León impulsó la fundación del club. Nuestras primeras actividades solidarias nacieron en la catequesis de la parroquia San Mateo, en Contumazá. Hoy reunimos a voluntarios de distintas edades.</p>
+      </div>
+      <div class="pair">
+        <article><h3>Misión</h3>Contribuir al desarrollo de Contumazá con iniciativas solidarias, educativas, deportivas y culturales que fortalezcan la participación de la comunidad.</article>
+        <article><h3>Visión</h3>Ser un referente de voluntariado en la provincia y lograr que más generaciones se sumen al servicio de las familias de Contumazá.</article>
+      </div>
+    </section>
+    <section id="actividades">
+      <b>Actividades del club</b>
+      <h2>La chocolatada de fin de año</h2>
+      <div class="feature">
+        <img src="media/chocolate.svg" loading="lazy" alt="Una taza de chocolate caliente y panetón">
+        <ol>
+          <li><h3>Organizamos las comisiones</h3>En las reuniones repartimos las tareas y acordamos qué necesita cada equipo.</li>
+          <li><h3>Reunimos los aportes</h3>Con el apoyo de la comunidad conseguimos chocolate, panetón y juguetes.</li>
+          <li><h3>Recibimos a las familias</h3>Compartimos la chocolatada, organizamos juegos y entregamos los regalos.</li>
+        </ol>
+      </div>
+    </section>
+    <section id="galeria">
+      <b>Galería ilustrada</b>
+      <h2>Momentos del club</h2>
+      <div class="gallery">
+        <button><img src="media/pueblo.svg" loading="lazy" alt="">Nuestros orígenes</button>
+        <button><img src="media/regalos.svg" loading="lazy" alt="">Colecta de juguetes</button>
+        <button><img src="media/chocolate.svg" loading="lazy" alt="">Chocolatada solidaria</button>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap bar">
+    <div><h3>Sigue al Club Los Ángeles</h3>Actividades, convocatorias y novedades</div>
+    <a href="https://www.instagram.com/losangeles.ctza/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+    <a href="https://web.facebook.com/people/Club-Los-%C3%81ngeles/61570617871412/" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+    <a class="button" href="demo.html">Entrar a la demo →</a>
+  </div></footer>
+  <dialog aria-labelledby="caption"><img alt=""><div class="bar"><h3 id="caption"></h3><form method="dialog"><button class="button">Cerrar</button></form></div></dialog>
 </body>
 </html>
