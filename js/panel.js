@@ -23,6 +23,6 @@ function dashboard() {
     <section class="panel"><h2>Pendientes de gestión</h2>
     <button class="task" data-go="money">Comprobantes por revisar <strong>${dues.filter(d=>d==="En revisión").length}</strong></button>
     <button class="task" data-go="docs">Documentos por verificar <strong>${files.filter(f=>!f.ok).length}</strong></button>
-    <button class="task" data-go="review">Justificaciones por revisar <strong>${records.filter(r => r.reason && r.status !== 'Justificada').length}</strong></button></section>`
+    </section>`
 }
 
