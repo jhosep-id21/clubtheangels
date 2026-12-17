@@ -1,3 +1,4 @@
+.account-icon {display:none}
 .account {
   display:flex; align-items:center; gap:.8rem; position:relative;
   color:white; line-height:1.35; padding:.35rem;
@@ -72,7 +73,17 @@
 @media(max-width:720px) {
   #sidebar-place {display:none}
   #menu {padding-bottom:0}
-  .demo .masthead .row-actions {justify-content:space-between}
-  .account {gap:.5rem;padding:0}
-  .account small {font-size:.74rem}
+  .demo .masthead {grid-template-columns:minmax(0,1fr) auto auto;gap:.5rem;padding:.75rem}
+  .demo .masthead .row-actions {display:contents}
+  .account {grid-column:3;grid-row:1;padding:0}
+  .demo .masthead .brand {gap:.5rem;font-size:clamp(.9rem,4vw,1.2rem);line-height:1.3}
+  .demo .masthead .brand small {font-size:clamp(.7rem,3vw,.8rem)}
+  .demo .masthead .brand-logo {width:clamp(2.25rem,10vw,3rem);height:auto;aspect-ratio:1}
+  #reset {grid-column:2;grid-row:1;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%}
+  #reset span {display:none}
+  .account #avatar, .account-info, .account::after {display:none}
+  .account-icon {display:block;width:44px;height:44px;padding:10px;border-radius:50%;color:var(--ink);background:var(--gold)}
+}
+@media(min-width:721px) {
+  #reset svg {display:none}
 }
